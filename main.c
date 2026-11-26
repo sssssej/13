@@ -1,32 +1,39 @@
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+struct Book {
+    int number;
+    char title[30];
+};
 
 int main(void) {
-    char *pc = NULL;
-    int i = 0;
+    struct Book *p;
 
-    // 동적 메모리 할당
-    pc = (char*)malloc(100 * sizeof(char));
+    // Book 구조체 2개 동적 할당
+    p = (struct Book*)malloc(2 * sizeof(struct Book));
 
     // 메모리 할당 오류 확인
-    if (pc == NULL) {
+    if (p == NULL) {
         printf("메모리 할당 오류\n");
-        exit(1);
+        return 1;
     }
 
-    // a부터 z까지 저장
-    for (i = 0; i < 26; i++) {
-        pc[i] = 'a' + i;
-    }
+    // 첫 번째 책 정보 저장
+    p->number = 1;
+    strcpy(p->title, "C Programming");
 
-    // 문자열의 끝 표시
-    pc[i] = '\0';
+    // 두 번째 책 정보 저장
+    (p + 1)->number = 2;
+    strcpy((p + 1)->title, "Electronics");
 
-    // 출력
-    printf("%s\n", pc);
+    // 책 정보 출력
+    printf("Book 1: %d, %s\n", p->number, p->title);
+    printf("Book 2: %d, %s\n", (p + 1)->number, (p + 1)->title);
 
-    // 메모리 반납
-    free(pc);
+    // 동적 메모리 반납
+    free(p);
 
     return 0;
 }
